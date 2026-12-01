@@ -17,6 +17,13 @@ const ENTRY = [
   "Tips: (1) Cook noodles in plain water, sauce at the end - they stay springy. (2) Spinach off the heat; it wilts in seconds. (3) Eat the noodles first, at once; the rest waits, soggy noodles don't.",
 ].join("\n");
 
+// Self-check the gate before writing: the entry must be 1–1000 UTF-8
+// characters and not only whitespace, or the house scorer never judges it.
+if (ENTRY.length < 1 || ENTRY.length > 1000 || !ENTRY.trim()) {
+  console.error(`entry must be 1-1000 chars, got ${ENTRY.length}`);
+  process.exit(1);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
